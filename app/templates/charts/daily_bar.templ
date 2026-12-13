@@ -7,7 +7,7 @@ package charts
 templ DailyBarChart() {
 	<div class="chart-section">
 		<div class="chart-header">
-			<h2>Potrošnja i Proizvodnja — dnevni zbroj (kWh)</h2>
+			<h2>Preuzeto i predano — dnevni zbroj (kWh)</h2>
 			<div class="chart-header-right">
 				<button id="export-daily-bar" class="chart-export-btn">↓ XLSX</button>
 				<button id="export-daily-bar-png" class="chart-export-btn">↓ PNG</button>
@@ -204,7 +204,7 @@ templ DailyBarChart() {
 			if (hasVTNT) {
 				datasets = [
 					{
-						label: 'Potrošnja VT',
+						label: 'Preuzeto VT',
 						data: consVTValues,
 						backgroundColor: 'rgba(192, 57, 43, 0.88)',
 						stack: 'cons',
@@ -212,7 +212,7 @@ templ DailyBarChart() {
 						borderSkipped: false,
 					},
 					{
-						label: 'Potrošnja NT',
+						label: 'Preuzeto NT',
 						data: consNTValues,
 						backgroundColor: 'rgba(192, 57, 43, 0.45)',
 						stack: 'cons',
@@ -222,7 +222,7 @@ templ DailyBarChart() {
 				];
 				if (hasProdVTNT) {
 					datasets.push({
-						label: 'Proizvodnja VT',
+						label: 'Predano VT',
 						data: prodVTValues,
 						backgroundColor: 'rgba(39, 174, 96, 0.88)',
 						stack: 'prod',
@@ -230,7 +230,7 @@ templ DailyBarChart() {
 						borderSkipped: false,
 					});
 					datasets.push({
-						label: 'Proizvodnja NT',
+						label: 'Predano NT',
 						data: prodNTValues,
 						backgroundColor: 'rgba(39, 174, 96, 0.45)',
 						stack: 'prod',
@@ -239,7 +239,7 @@ templ DailyBarChart() {
 					});
 				} else if (prodValues.some(function(v) { return v > 0; })) {
 					datasets.push({
-						label: 'Proizvodnja',
+						label: 'Predano',
 						data: prodValues,
 						backgroundColor: 'rgba(33, 186, 90, 0.85)',
 						borderRadius: 4,
@@ -249,14 +249,14 @@ templ DailyBarChart() {
 			} else {
 				datasets = [
 					{
-						label: withCompare ? 'Potrošnja ' + _fmtMonthLabel(month) : 'Potrošnja',
+						label: withCompare ? 'Preuzeto ' + _fmtMonthLabel(month) : 'Preuzeto',
 						data: consValues,
 						backgroundColor: 'rgba(211, 54, 39, 0.85)',
 						borderRadius: 6,
 						borderSkipped: false,
 					},
 					{
-						label: withCompare ? 'Proizvodnja ' + _fmtMonthLabel(month) : 'Proizvodnja',
+						label: withCompare ? 'Predano ' + _fmtMonthLabel(month) : 'Predano',
 						data: prodValues,
 						backgroundColor: 'rgba(33, 186, 90, 0.85)',
 						borderRadius: 6,
@@ -265,14 +265,14 @@ templ DailyBarChart() {
 				];
 				if (withCompare) {
 					datasets.push({
-						label: 'Potrošnja ' + _fmtMonthLabel(compareMonth),
+						label: 'Preuzeto ' + _fmtMonthLabel(compareMonth),
 						data: cmpConsValues,
 						backgroundColor: 'rgba(211, 54, 39, 0.3)',
 						borderRadius: 6,
 						borderSkipped: false,
 					});
 					datasets.push({
-						label: 'Proizvodnja ' + _fmtMonthLabel(compareMonth),
+						label: 'Predano ' + _fmtMonthLabel(compareMonth),
 						data: cmpProdValues,
 						backgroundColor: 'rgba(33, 186, 90, 0.3)',
 						borderRadius: 6,
@@ -312,8 +312,8 @@ templ DailyBarChart() {
 			_dailyBarExportFn = function() {
 				var headers, rows;
 				if (hasVTNT) {
-					headers = ['Dan', 'Potrošnja VT (kWh)', 'Potrošnja NT (kWh)', 'Potrošnja ukupno (kWh)'];
-					if (hasProdVTNT) headers.push('Proizvodnja VT (kWh)', 'Proizvodnja NT (kWh)', 'Proizvodnja ukupno (kWh)');
+					headers = ['Dan', 'Preuzeto VT (kWh)', 'Preuzeto NT (kWh)', 'Preuzeto ukupno (kWh)'];
+					if (hasProdVTNT) headers.push('Predano VT (kWh)', 'Predano NT (kWh)', 'Predano ukupno (kWh)');
 					rows = [headers];
 					days.forEach(function(day, i) {
 						var row = [day, consVTValues[i], consNTValues[i], consValues[i]];
@@ -321,8 +321,8 @@ templ DailyBarChart() {
 						rows.push(row);
 					});
 				} else {
-					headers = ['Dan', 'Potrošnja (kWh)', 'Proizvodnja (kWh)'];
-					if (withCompare) headers.push('Potrošnja ' + _fmtMonthLabel(compareMonth) + ' (kWh)', 'Proizvodnja ' + _fmtMonthLabel(compareMonth) + ' (kWh)');
+					headers = ['Dan', 'Preuzeto (kWh)', 'Predano (kWh)'];
+					if (withCompare) headers.push('Preuzeto ' + _fmtMonthLabel(compareMonth) + ' (kWh)', 'Predano ' + _fmtMonthLabel(compareMonth) + ' (kWh)');
 					rows = [headers];
 					days.forEach(function(day, i) {
 						var row = [day, consValues[i], prodValues[i]];

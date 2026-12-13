@@ -7,7 +7,7 @@ package charts
 templ CurveLineChart() {
 	<div class="chart-section">
 		<div class="chart-header">
-			<h2>Potrošnja i Proizvodnja — sva mjerenja (kWh)</h2>
+			<h2>Preuzeto i predano — sva mjerenja (kWh)</h2>
 			<div class="chart-header-right">
 				<div id="vtnt-legend-curve" class="vtnt-legend" style="display:none">
 					<span class="vtnt-legend-item"><span class="vtnt-legend-swatch vtnt-vt"></span>VT</span>
@@ -85,7 +85,7 @@ templ CurveLineChart() {
 
 			var datasets = [
 				{
-					label: withCompare ? 'Potrošnja ' + _fmtMonthLabel(month) : 'Potrošnja',
+					label: withCompare ? 'Preuzeto ' + _fmtMonthLabel(month) : 'Preuzeto',
 					data: curveValuesFor(data.all_consumption),
 					borderColor: 'rgba(192, 57, 43, 0.85)',
 					backgroundColor: 'rgba(192, 57, 43, 0.1)',
@@ -95,7 +95,7 @@ templ CurveLineChart() {
 					spanGaps: false,
 				},
 				{
-					label: withCompare ? 'Proizvodnja ' + _fmtMonthLabel(month) : 'Proizvodnja',
+					label: withCompare ? 'Predano ' + _fmtMonthLabel(month) : 'Predano',
 					data: curveValuesFor(data.all_production),
 					borderColor: 'rgba(39, 174, 96, 0.85)',
 					backgroundColor: 'rgba(39, 174, 96, 0.1)',
@@ -108,7 +108,7 @@ templ CurveLineChart() {
 
 			if (withCompare) {
 				datasets.push({
-					label: 'Potrošnja ' + _fmtMonthLabel(compareMonth),
+					label: 'Preuzeto ' + _fmtMonthLabel(compareMonth),
 					data: cmpValuesFor(compareData.all_consumption),
 					borderColor: 'rgba(192, 57, 43, 0.4)',
 					backgroundColor: 'transparent',
@@ -119,7 +119,7 @@ templ CurveLineChart() {
 					spanGaps: false,
 				});
 				datasets.push({
-					label: 'Proizvodnja ' + _fmtMonthLabel(compareMonth),
+					label: 'Predano ' + _fmtMonthLabel(compareMonth),
 					data: cmpValuesFor(compareData.all_production),
 					borderColor: 'rgba(39, 174, 96, 0.4)',
 					backgroundColor: 'transparent',
@@ -230,7 +230,7 @@ templ CurveLineChart() {
 			});
 
 			document.getElementById('export-curve').addEventListener('click', function() {
-				var rows = [['Vrijeme', 'Potrošnja (kWh)', 'Proizvodnja (kWh)']];
+				var rows = [['Vrijeme', 'Preuzeto (kWh)', 'Predano (kWh)']];
 				times.forEach(function(t) {
 					var c = consMap[t];
 					var p = prodMap[t];

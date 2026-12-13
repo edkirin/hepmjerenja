@@ -8,7 +8,7 @@ package charts
 templ NetDiffChart() {
 	<div class="chart-section">
 		<div class="chart-header">
-			<h2>Neto (Proizvodnja &#x2212; Potrošnja) — sva mjerenja (kWh)</h2>
+			<h2>Neto (Predano &#x2212; Preuzeto) — sva mjerenja (kWh)</h2>
 			<div class="chart-header-right">
 				<div id="vtnt-legend-diff" class="vtnt-legend" style="display:none">
 					<span class="vtnt-legend-item"><span class="vtnt-legend-swatch vtnt-vt"></span>VT</span>
@@ -227,7 +227,7 @@ templ NetDiffChart() {
 			});
 
 			document.getElementById('export-diff').addEventListener('click', function() {
-				var rows = [['Vrijeme', 'Potrošnja (kWh)', 'Proizvodnja (kWh)', 'Neto (kWh)']];
+				var rows = [['Vrijeme', 'Preuzeto (kWh)', 'Predano (kWh)', 'Neto (kWh)']];
 				times.forEach(function(t, i) {
 					var c = consMap[t];
 					var p = prodMap[t];
