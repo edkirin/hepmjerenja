@@ -1,7 +1,7 @@
 # HEPMjerenja
 
-Aplikacija koja automatski preuzima podatke o potrošnji i proizvodnji električne
-energije s [mjerenje.hep.hr](https://mjerenje.hep.hr), sprema ih u lokalnu SQLite
+Aplikacija koja automatski dohvaća podatke o preuzetoj i predanoj električnoj
+energiji s [mjerenje.hep.hr](https://mjerenje.hep.hr), sprema ih u lokalnu SQLite
 bazu i prikazuje kroz grafikone u web pregledniku.
 
 Namijenjena je jednom HEP računu i pokretanju na vlastitom računalu ili
@@ -19,7 +19,7 @@ podaci za HEP čitaju se iz `config.ini` datoteke, a svi podaci ostaju kod vas.
 - Pri prvom pokretanju preuzima cijelu povijest dostupnu za vaše mjerno mjesto
 - Zatim svaki dan osvježava tekući mjesec kako bi uhvatila konačna očitanja
 - **Mjesečni pregled** — krivulja u 15-minutnim intervalima, dnevni stupčasti
-  grafikon, neto razlika (potrošnja − proizvodnja), prosjek po satu dana
+  grafikon, neto razlika (predano − preuzeto), prosjek po satu dana
 - **Godišnji pregled** — mjesečni zbirni grafikoni, kalendarska toplinska karta,
   sažeci u widgetima
 - **VT/NT razdvajanje** za bijeli i crveni tarifni model, s ispravnim ljetnim i
@@ -278,7 +278,7 @@ Tok preuzimanja:
 2. Upis mjernih mjesta iz odgovora na prijavu; geokodiranje novih adresa
    (Photon / Nominatim) radi vremenskih podataka
 3. Određivanje mjeseci za preuzimanje po mjernom mjestu
-4. Preuzimanje potrošnje (smjer `P`) i/ili proizvodnje (smjer `R`)
+4. Dohvat preuzete (smjer `P`) i/ili predane (smjer `R`) energije
 5. Odbacivanje očitanja u budućnosti i uzastopnih nula na kraju niza
 6. Upis s `ON CONFLICT DO NOTHING`, zatim osvježavanje dnevnih agregata za svaki
    mjesec kojeg upisana očitanja dotiču

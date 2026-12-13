@@ -40,7 +40,7 @@ templ HourlyAvgChart() {
 
 			var datasets = [
 				{
-					label: withCompare ? 'Potrošnja ' + _fmtMonthLabel(window._hourlyPrimaryMonth) : 'Potrošnja',
+					label: withCompare ? 'Preuzeto ' + _fmtMonthLabel(window._hourlyPrimaryMonth) : 'Preuzeto',
 					data: consValues,
 					borderColor: 'rgba(192, 57, 43, 0.9)',
 					backgroundColor: 'rgba(192, 57, 43, 0.1)',
@@ -50,7 +50,7 @@ templ HourlyAvgChart() {
 					tension: 0.3,
 				},
 				{
-					label: withCompare ? 'Proizvodnja ' + _fmtMonthLabel(window._hourlyPrimaryMonth) : 'Proizvodnja',
+					label: withCompare ? 'Predano ' + _fmtMonthLabel(window._hourlyPrimaryMonth) : 'Predano',
 					data: prodValues,
 					borderColor: 'rgba(39, 174, 96, 0.9)',
 					backgroundColor: 'rgba(39, 174, 96, 0.1)',
@@ -65,7 +65,7 @@ templ HourlyAvgChart() {
 				var cmpConsValues = valuesFor(compareData.consumption);
 				var cmpProdValues = valuesFor(compareData.production);
 				datasets.push({
-					label: 'Potrošnja ' + _fmtMonthLabel(compareMonth),
+					label: 'Preuzeto ' + _fmtMonthLabel(compareMonth),
 					data: cmpConsValues,
 					borderColor: 'rgba(192, 57, 43, 0.4)',
 					backgroundColor: 'rgba(192, 57, 43, 0.04)',
@@ -76,7 +76,7 @@ templ HourlyAvgChart() {
 					tension: 0.3,
 				});
 				datasets.push({
-					label: 'Proizvodnja ' + _fmtMonthLabel(compareMonth),
+					label: 'Predano ' + _fmtMonthLabel(compareMonth),
 					data: cmpProdValues,
 					borderColor: 'rgba(39, 174, 96, 0.4)',
 					backgroundColor: 'rgba(39, 174, 96, 0.04)',
@@ -114,7 +114,7 @@ templ HourlyAvgChart() {
 			});
 
 			document.getElementById('export-hourly').addEventListener('click', function() {
-				var rows = [['Sat', 'Potrošnja (kWh)', 'Proizvodnja (kWh)']];
+				var rows = [['Sat', 'Preuzeto (kWh)', 'Predano (kWh)']];
 				hours.forEach(function(h, i) {
 					rows.push([h, consValues[i], prodValues[i]]);
 				});
