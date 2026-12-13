@@ -126,8 +126,8 @@ templ CalendarHeatmap() {
 				var parts2 = [dateStr];
 				if (entry) {
 					var fmt = function(n) { return n.toFixed(2).replace('.', ','); };
-					parts2.push('Potrošnja: ' + fmt(entry.cons) + ' kWh');
-					parts2.push('Proizvodnja: ' + fmt(entry.prod) + ' kWh');
+					parts2.push('Preuzeto: ' + fmt(entry.cons) + ' kWh');
+					parts2.push('Predano: ' + fmt(entry.prod) + ' kWh');
 					var net = entry.net;
 					parts2.push('Neto: ' + (net >= 0 ? '+' : '') + fmt(net) + ' kWh');
 				} else {
@@ -169,7 +169,7 @@ templ CalendarHeatmap() {
 			});
 
 			document.getElementById('export-calendar').addEventListener('click', function() {
-				var rows = [['Datum', 'Potrošnja (kWh)', 'Proizvodnja (kWh)', 'Neto (kWh)']];
+				var rows = [['Datum', 'Preuzeto (kWh)', 'Predano (kWh)', 'Neto (kWh)']];
 				data.days.forEach(function(d) {
 					var net = d.production - d.consumption;
 					rows.push([d.date, d.consumption, d.production, net]);

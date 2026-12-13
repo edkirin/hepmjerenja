@@ -347,7 +347,7 @@ templ Index(p IndexProps) {
 		</div>
 		<div class="widgets" id="widgets">
 			<div class="widget">
-				<div class="widget-label">Potrošnja</div>
+				<div class="widget-label">Preuzeto</div>
 				<div class="widget-vrow">
 					<div class="widget-value cons" id="w-cons">—</div>
 					<div class="widget-unit">kWh</div>
@@ -366,7 +366,7 @@ templ Index(p IndexProps) {
 				</div>
 			</div>
 			<div class="widget" id="wc-prod">
-				<div class="widget-label">Proizvodnja</div>
+				<div class="widget-label">Predano</div>
 				<div class="widget-vrow">
 					<div class="widget-value prod" id="w-prod">—</div>
 					<div class="widget-unit">kWh</div>
@@ -405,7 +405,7 @@ templ Index(p IndexProps) {
 				</div>
 			</div>
 			<div class="widget">
-				<div class="widget-label">Najveća potrošnja</div>
+				<div class="widget-label">Najviše preuzeto</div>
 				<div class="widget-vrow">
 					<div class="widget-value" id="w-peak-cons">—</div>
 					<div class="widget-unit">kWh</div>
@@ -413,7 +413,7 @@ templ Index(p IndexProps) {
 				<div class="widget-sub" id="w-peak-cons-day"></div>
 			</div>
 			<div class="widget" id="wc-peak-prod">
-				<div class="widget-label">Najveća proizvodnja</div>
+				<div class="widget-label">Najviše predano</div>
 				<div class="widget-vrow">
 					<div class="widget-value" id="w-peak-prod">—</div>
 					<div class="widget-unit">kWh</div>
@@ -425,7 +425,7 @@ templ Index(p IndexProps) {
 			<div class="cmp-widgets-label" id="cmp-widgets-label"></div>
 			<div class="widgets">
 				<div class="widget">
-					<div class="widget-label">Potrošnja</div>
+					<div class="widget-label">Preuzeto</div>
 					<div class="widget-vrow">
 						<div class="widget-value cons" id="w-cmp-cons">—</div>
 						<div class="widget-unit">kWh</div>
@@ -433,7 +433,7 @@ templ Index(p IndexProps) {
 					<div class="widget-delta" id="w-cmp-cons-delta"></div>
 				</div>
 				<div class="widget" id="wc-cmp-prod">
-					<div class="widget-label">Proizvodnja</div>
+					<div class="widget-label">Predano</div>
 					<div class="widget-vrow">
 						<div class="widget-value prod" id="w-cmp-prod">—</div>
 						<div class="widget-unit">kWh</div>
@@ -461,7 +461,7 @@ templ Index(p IndexProps) {
 					</div>
 				</div>
 				<div class="widget">
-					<div class="widget-label">Najveća potrošnja</div>
+					<div class="widget-label">Najviše preuzeto</div>
 					<div class="widget-vrow">
 						<div class="widget-value" id="w-cmp-peak-cons">—</div>
 						<div class="widget-unit">kWh</div>
@@ -470,7 +470,7 @@ templ Index(p IndexProps) {
 					<div class="widget-delta" id="w-cmp-peak-cons-delta"></div>
 				</div>
 				<div class="widget" id="wc-cmp-peak-prod">
-					<div class="widget-label">Najveća proizvodnja</div>
+					<div class="widget-label">Najviše predano</div>
 					<div class="widget-vrow">
 						<div class="widget-value" id="w-cmp-peak-prod">—</div>
 						<div class="widget-unit">kWh</div>
@@ -505,13 +505,13 @@ templ Index(p IndexProps) {
 				<thead>
 					<tr>
 						<th>Dan</th>
-						<th class="num">Potrošnja</th>
-						<th class="num col-prod-daily">Proizvodnja</th>
+						<th class="num">Preuzeto</th>
+						<th class="num col-prod-daily">Predano</th>
 						<th class="num col-net-daily">Neto</th>
-						<th class="num">Max potrošnja</th>
-						<th class="num col-prod-daily">Max proizvodnja</th>
-						<th class="num">Prosječna potrošnja</th>
-						<th class="num col-prod-daily">Prosječna proizvodnja</th>
+						<th class="num">Max preuzeto</th>
+						<th class="num col-prod-daily">Max predano</th>
+						<th class="num">Prosječno preuzeto</th>
+						<th class="num col-prod-daily">Prosječno predano</th>
 					</tr>
 				</thead>
 				<tbody id="t-daily-body"></tbody>
@@ -523,8 +523,8 @@ templ Index(p IndexProps) {
 				<thead>
 					<tr>
 						<th>Sat</th>
-						<th class="num">Potrošnja</th>
-						<th class="num col-prod-hourly">Proizvodnja</th>
+						<th class="num">Preuzeto</th>
+						<th class="num col-prod-hourly">Predano</th>
 					</tr>
 				</thead>
 				<tbody id="t-hourly-body"></tbody>

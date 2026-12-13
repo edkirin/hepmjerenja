@@ -10,7 +10,7 @@ package charts
 templ MonthlyBarChart() {
 	<div class="chart-section">
 		<div class="chart-header">
-			<h2>Potrošnja i Proizvodnja — mjesečni zbroj (kWh)</h2>
+			<h2>Preuzeto i predano — mjesečni zbroj (kWh)</h2>
 			<div class="chart-header-right">
 				<button id="export-yearly-bar" class="chart-export-btn">↓ XLSX</button>
 				<button id="export-yearly-bar-png" class="chart-export-btn">↓ PNG</button>
@@ -59,7 +59,7 @@ templ MonthlyBarChart() {
 			if (hasVTNT) {
 				datasets = [
 					{
-						label: 'Potrošnja VT',
+						label: 'Preuzeto VT',
 						data: consVTValues,
 						backgroundColor: 'rgba(192, 57, 43, 0.88)',
 						stack: 'cons',
@@ -67,7 +67,7 @@ templ MonthlyBarChart() {
 						borderSkipped: false,
 					},
 					{
-						label: 'Potrošnja NT',
+						label: 'Preuzeto NT',
 						data: consNTValues,
 						backgroundColor: 'rgba(192, 57, 43, 0.45)',
 						stack: 'cons',
@@ -77,7 +77,7 @@ templ MonthlyBarChart() {
 				];
 				if (hasProdVTNT) {
 					datasets.push({
-						label: 'Proizvodnja VT',
+						label: 'Predano VT',
 						data: prodVTValues,
 						backgroundColor: 'rgba(39, 174, 96, 0.88)',
 						stack: 'prod',
@@ -85,7 +85,7 @@ templ MonthlyBarChart() {
 						borderSkipped: false,
 					});
 					datasets.push({
-						label: 'Proizvodnja NT',
+						label: 'Predano NT',
 						data: prodNTValues,
 						backgroundColor: 'rgba(39, 174, 96, 0.45)',
 						stack: 'prod',
@@ -94,7 +94,7 @@ templ MonthlyBarChart() {
 					});
 				} else if (prodValues.some(function(v) { return v > 0; })) {
 					datasets.push({
-						label: 'Proizvodnja',
+						label: 'Predano',
 						data: prodValues,
 						backgroundColor: 'rgba(39, 174, 96, 0.75)',
 						borderRadius: 3,
@@ -103,13 +103,13 @@ templ MonthlyBarChart() {
 			} else {
 				datasets = [
 					{
-						label: compareData ? 'Potrošnja ' + primaryYear : 'Potrošnja',
+						label: compareData ? 'Preuzeto ' + primaryYear : 'Preuzeto',
 						data: consValues,
 						backgroundColor: 'rgba(192, 57, 43, 0.75)',
 						borderRadius: 3,
 					},
 					{
-						label: compareData ? 'Proizvodnja ' + primaryYear : 'Proizvodnja',
+						label: compareData ? 'Predano ' + primaryYear : 'Predano',
 						data: prodValues,
 						backgroundColor: 'rgba(39, 174, 96, 0.75)',
 						borderRadius: 3,
@@ -119,13 +119,13 @@ templ MonthlyBarChart() {
 					compareConsValues = valuesFor(compareData.consumption);
 					compareProdValues = valuesFor(compareData.production);
 					datasets.push({
-						label: 'Potrošnja ' + compareYear,
+						label: 'Preuzeto ' + compareYear,
 						data: compareConsValues,
 						backgroundColor: 'rgba(192, 57, 43, 0.3)',
 						borderRadius: 3,
 					});
 					datasets.push({
-						label: 'Proizvodnja ' + compareYear,
+						label: 'Predano ' + compareYear,
 						data: compareProdValues,
 						backgroundColor: 'rgba(39, 174, 96, 0.3)',
 						borderRadius: 3,
@@ -159,8 +159,8 @@ templ MonthlyBarChart() {
 				var yearVal = new URLSearchParams(window.location.search).get('year') || new Date().getFullYear();
 				var headers, rows;
 				if (hasVTNT) {
-					headers = ['Mjesec', 'Potrošnja VT (kWh)', 'Potrošnja NT (kWh)', 'Potrošnja ukupno (kWh)'];
-					if (hasProdVTNT) headers.push('Proizvodnja VT (kWh)', 'Proizvodnja NT (kWh)', 'Proizvodnja ukupno (kWh)');
+					headers = ['Mjesec', 'Preuzeto VT (kWh)', 'Preuzeto NT (kWh)', 'Preuzeto ukupno (kWh)'];
+					if (hasProdVTNT) headers.push('Predano VT (kWh)', 'Predano NT (kWh)', 'Predano ukupno (kWh)');
 					rows = [headers];
 					months.forEach(function(m, i) {
 						var row = [croatianMonths[i], consVTValues[i], consNTValues[i], consValues[i]];
@@ -168,8 +168,8 @@ templ MonthlyBarChart() {
 						rows.push(row);
 					});
 				} else {
-					headers = ['Mjesec', 'Potrošnja (kWh)', 'Proizvodnja (kWh)'];
-					if (compareData) headers.push('Potrošnja ' + compareYear + ' (kWh)', 'Proizvodnja ' + compareYear + ' (kWh)');
+					headers = ['Mjesec', 'Preuzeto (kWh)', 'Predano (kWh)'];
+					if (compareData) headers.push('Preuzeto ' + compareYear + ' (kWh)', 'Predano ' + compareYear + ' (kWh)');
 					rows = [headers];
 					months.forEach(function(m, i) {
 						var row = [croatianMonths[i], consValues[i], prodValues[i]];

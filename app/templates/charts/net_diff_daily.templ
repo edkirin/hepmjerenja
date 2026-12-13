@@ -9,7 +9,7 @@ package charts
 templ NetDiffDailyChart() {
 	<div class="chart-section">
 		<div class="chart-header">
-			<h2>Neto (Proizvodnja &#x2212; Potrošnja) — dnevni zbroj (kWh)</h2>
+			<h2>Neto (Predano &#x2212; Preuzeto) — dnevni zbroj (kWh)</h2>
 			<div class="chart-header-right">
 				<button id="export-daily-diff" class="chart-export-btn">↓ XLSX</button>
 				<button id="export-daily-diff-png" class="chart-export-btn">↓ PNG</button>
@@ -98,7 +98,7 @@ templ NetDiffDailyChart() {
 			});
 
 			document.getElementById('export-daily-diff').addEventListener('click', function() {
-				var rows = [['Dan', 'Potrošnja (kWh)', 'Proizvodnja (kWh)', 'Neto (kWh)']];
+				var rows = [['Dan', 'Preuzeto (kWh)', 'Predano (kWh)', 'Neto (kWh)']];
 				days.forEach(function(day, i) {
 					rows.push([day, consValues[i], prodValues[i], diffValues[i]]);
 				});

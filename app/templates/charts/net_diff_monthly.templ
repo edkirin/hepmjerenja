@@ -11,7 +11,7 @@ package charts
 templ NetDiffMonthlyChart() {
 	<div class="chart-section">
 		<div class="chart-header">
-			<h2>Neto (Proizvodnja &#x2212; Potrošnja) — mjesečni zbroj (kWh)</h2>
+			<h2>Neto (Predano &#x2212; Preuzeto) — mjesečni zbroj (kWh)</h2>
 			<div class="chart-header-right">
 				<button id="export-yearly-diff" class="chart-export-btn">↓ XLSX</button>
 				<button id="export-yearly-diff-png" class="chart-export-btn">↓ PNG</button>
@@ -103,7 +103,7 @@ templ NetDiffMonthlyChart() {
 
 			document.getElementById('export-yearly-diff').addEventListener('click', function() {
 				var yearVal = new URLSearchParams(window.location.search).get('year') || new Date().getFullYear();
-				var rows = [['Mjesec', 'Potrošnja (kWh)', 'Proizvodnja (kWh)', 'Neto (kWh)']];
+				var rows = [['Mjesec', 'Preuzeto (kWh)', 'Predano (kWh)', 'Neto (kWh)']];
 				months.forEach(function(_, i) {
 					rows.push([croatianMonths[i], consValues[i], prodValues[i], diffValues[i]]);
 				});
